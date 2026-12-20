@@ -1,0 +1,70 @@
+{
+  "name": "dsh-mijia",
+  "version": "0.2.0",
+  "description": "Control Xiaomi Home (Mijia) devices from DeepSeek Harness.",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "mijia",
+    "xiaomi-home",
+    "smart-home"
+  ],
+  "homepage": "https://github.com/kongbaiming/dsh-mijia#readme",
+  "bugs": {
+    "url": "https://github.com/kongbaiming/dsh-mijia/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kongbaiming/dsh-mijia.git"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/*.js",
+    "ui",
+    "bridge/mijia_bridge.py",
+    "locale",
+    "scripts",
+    "licenses",
+    "icon.svg",
+    "cordis.patch.yml",
+    "requirements.txt",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "slots"
+      ],
+      "platform": "web"
+    }
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.4",
+    "node": ">=24.9.0"
+  },
+  "scripts": {
+    "build:ui": "node scripts/build-ui.mjs",
+    "test": "node --test tests/node"
+  },
+  "author": "kongbaiming",
+  "license": "GPL-3.0-or-later",
+  "devDependencies": {
+    "jsdom": "^26.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

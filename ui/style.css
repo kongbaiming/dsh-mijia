@@ -1,0 +1,2860 @@
+/* dsh-mijia — hand-written, bundle-free client styles. Scoped to .mijia-* classes. */
+
+.mijia-panel {
+  --mj-accent: #ff6900;
+  --mj-accent-bright: #ff8126;
+  --mj-accent-hover: #ff7a1a;
+  --mj-accent-ink: #2d1704;
+  --mj-accent-wash: rgba(255, 105, 0, 0.105);
+  --mj-accent-line: rgba(255, 105, 0, 0.34);
+  --mj-bg: var(--dsw-alias-bg-base, #f6f7f9);
+  --mj-surface: var(--dsw-alias-bg-elevated, #ffffff);
+  --mj-surface-soft: var(--dsw-alias-bg-layer-1, rgba(127, 127, 127, 0.06));
+  --mj-hover: var(--dsw-alias-interactive-bg-hover, var(--dsw-alias-bg-layer-2, rgba(127, 127, 127, 0.1)));
+  --mj-text: var(--dsw-alias-label-primary, #1c2026);
+  --mj-text-2: var(--dsw-alias-label-secondary, #5d6570);
+  --mj-text-3: var(--dsw-alias-label-tertiary, #89919b);
+  --mj-border: var(--dsw-alias-border-secondary, rgba(127, 127, 127, 0.2));
+  --mj-border-strong: var(--dsw-alias-border-l2, rgba(127, 127, 127, 0.34));
+  --mj-success: var(--dsw-alias-state-success-primary, #168a5b);
+  --mj-danger: var(--dsw-alias-state-error-primary, #d13b32);
+  --mj-warn: var(--dsw-alias-state-warn-primary, var(--dsw-alias-state-warning-primary, #a86207));
+  --mj-shadow: var(--dsw-shadow-lv3, 0 18px 52px rgba(13, 22, 36, 0.2));
+  --mj-mono: var(--dsw-font-mono, "Cascadia Code", "SFMono-Regular", Consolas, ui-monospace, monospace);
+  --mj-ease: cubic-bezier(0.2, 0.78, 0.25, 1);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--mj-text);
+  background-color: var(--mj-bg);
+  background-image:
+    radial-gradient(820px 360px at 92% -8%, rgba(255, 105, 0, 0.125), transparent 70%),
+    radial-gradient(640px 360px at -5% 105%, rgba(255, 145, 55, 0.065), transparent 72%);
+  font-family: var(--dsw-font-sans, "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mijia-panel,
+.mijia-panel * {
+  box-sizing: border-box;
+}
+
+.mijia-panel button,
+.mijia-panel input,
+.mijia-panel select {
+  font: inherit;
+}
+
+.mijia-panel button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mijia-panel button:disabled {
+  cursor: not-allowed;
+}
+
+.mijia-panel .mijia-icon {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+}
+
+.mijia-panel ::selection {
+  background: rgba(255, 105, 0, 0.24);
+}
+
+.mijia-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Header and brand ─────────────────────────────────────────────── */
+
+.mijia-header {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+  padding: 0 28px;
+  background: var(--mj-surface);
+  border-bottom: 1px solid var(--mj-border);
+}
+
+.mijia-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.mijia-brand-mark {
+  display: inline-flex;
+  flex: none;
+  filter: drop-shadow(0 5px 11px rgba(255, 105, 0, 0.28));
+}
+
+.mijia-brand-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mijia-brand-name {
+  color: var(--mj-text);
+  font-size: 19px;
+  font-weight: 760;
+  line-height: 1.18;
+  letter-spacing: 0.04em;
+}
+
+.mijia-brand-sub {
+  margin-top: 2px;
+  color: var(--mj-text-2);
+  font-size: 11.5px;
+  font-weight: 520;
+  line-height: 1.3;
+  letter-spacing: 0.085em;
+}
+
+.mijia-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  min-width: 0;
+}
+
+.mijia-conn-pill,
+.mijia-local-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--mj-border);
+  border-radius: 999px;
+  color: var(--mj-text-2);
+  background: var(--mj-surface-soft);
+  font-size: 12.5px;
+  font-weight: 560;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.mijia-conn-pill {
+  color: var(--mj-success);
+  border-color: rgba(22, 138, 91, 0.24);
+  background: rgba(22, 138, 91, 0.085);
+}
+
+.mijia-conn-dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--mj-success);
+  box-shadow: 0 0 0 3px rgba(22, 138, 91, 0.14);
+}
+
+.mijia-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  padding: 0;
+  color: var(--mj-text-2);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+
+.mijia-icon-btn:hover:not(:disabled) {
+  color: var(--mj-text);
+  background: var(--mj-hover);
+}
+
+.mijia-icon-btn.mijia-danger:hover:not(:disabled) {
+  color: var(--mj-danger);
+  background: rgba(209, 59, 50, 0.09);
+}
+
+.mijia-icon-btn:disabled {
+  opacity: 0.48;
+}
+
+.mijia-panel :is(button, input, select, a):focus-visible {
+  outline: 2px solid var(--mj-accent);
+  outline-offset: 2px;
+}
+
+.mijia-panel input:focus,
+.mijia-panel select:focus {
+  outline: none;
+}
+
+.mijia-panel .mijia-icon-btn:focus-visible,
+.mijia-panel .mijia-btn:focus-visible,
+.mijia-panel .mijia-device-card:focus-visible,
+.mijia-panel .mijia-switch:focus-visible,
+.mijia-panel .mijia-tab:focus-visible,
+.mijia-panel .mijia-room-chip:focus-visible {
+  outline-offset: 2px;
+}
+
+/* ── Indeterminate refresh line ───────────────────────────────────── */
+
+.mijia-progress-slot {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  height: 2px;
+  overflow: hidden;
+  background: transparent;
+}
+
+.mijia-progress {
+  height: 100%;
+  overflow: hidden;
+  background: rgba(255, 105, 0, 0.12);
+}
+
+.mijia-progress > span {
+  display: block;
+  width: 38%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--mj-accent), transparent);
+  animation: mijia-progress-slide 1.15s ease-in-out infinite;
+}
+
+/* ── Loading and catastrophic-error screens ──────────────────────── */
+
+.mijia-state-screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  width: 100%;
+  min-height: 0;
+  padding: 38px 28px;
+  overflow: auto;
+}
+
+.mijia-state-screen > * {
+  flex: none;
+}
+
+.mijia-loading {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(760px, 100%);
+  text-align: center;
+}
+
+.mijia-loading-orb {
+  position: relative;
+  display: grid;
+  width: 78px;
+  height: 78px;
+  margin-bottom: 20px;
+  place-items: center;
+  border-radius: 24px;
+  background: var(--mj-surface);
+  border: 1px solid var(--mj-border);
+  box-shadow: 0 14px 36px rgba(255, 105, 0, 0.15);
+}
+
+.mijia-loading-orb::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 30px;
+  border: 1.5px solid transparent;
+  border-top-color: rgba(255, 105, 0, 0.7);
+  border-right-color: rgba(255, 105, 0, 0.22);
+  animation: mijia-spin 1.6s linear infinite;
+}
+
+.mijia-loading h2 {
+  margin: 0 0 6px;
+  color: var(--mj-text);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.mijia-loading p {
+  margin: 0 0 28px;
+  color: var(--mj-text-2);
+  font-size: 13.5px;
+}
+
+.mijia-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+}
+
+.mijia-skeleton-card {
+  height: 158px;
+  padding: 17px;
+  border: 1px solid var(--mj-border);
+  border-radius: 18px;
+  background: var(--mj-surface);
+}
+
+.mijia-skeleton {
+  display: block;
+  border-radius: 9px;
+  background: linear-gradient(100deg, rgba(127, 127, 127, 0.075) 22%, rgba(127, 127, 127, 0.16) 40%, rgba(127, 127, 127, 0.075) 58%);
+  background-size: 220% 100%;
+  animation: mijia-shimmer 1.5s linear infinite;
+}
+
+.mijia-skeleton.is-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  margin-bottom: 22px;
+}
+
+.mijia-skeleton.is-line {
+  width: 68%;
+  height: 13px;
+  margin-bottom: 10px;
+}
+
+.mijia-skeleton.is-line.short {
+  width: 42%;
+  height: 10px;
+  margin-bottom: 0;
+}
+
+.mijia-state-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(460px, 100%);
+  margin: auto;
+  padding: 36px 32px 32px;
+  text-align: center;
+  background: var(--mj-surface);
+  border: 1px solid var(--mj-border);
+  border-radius: 24px;
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
+}
+
+.mijia-state-icon {
+  display: grid;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 18px;
+  place-items: center;
+  color: var(--mj-danger);
+  background: rgba(209, 59, 50, 0.09);
+  border-radius: 18px;
+}
+
+.mijia-state-card h1 {
+  margin: 0 0 9px;
+  color: var(--mj-text);
+  font-size: 21px;
+  font-weight: 720;
+  line-height: 1.35;
+}
+
+.mijia-state-card p {
+  max-width: 370px;
+  margin: 0 0 24px;
+  color: var(--mj-text-2);
+  font-size: 13.5px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────── */
+
+.mijia-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 17px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: transform 0.16s var(--mj-ease), box-shadow 0.16s ease, background 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+}
+
+.mijia-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.mijia-btn:disabled {
+  opacity: 0.5;
+  box-shadow: none;
+}
+
+.mijia-btn.primary {
+  color: var(--mj-accent-ink);
+  background: linear-gradient(135deg, var(--mj-accent-bright), var(--mj-accent));
+  border-color: rgba(170, 68, 0, 0.2);
+  box-shadow: 0 8px 20px rgba(255, 105, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.mijia-btn.primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ff913d, #ff7415);
+  box-shadow: 0 10px 26px rgba(255, 105, 0, 0.31), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+.mijia-btn.secondary {
+  color: var(--mj-text);
+  background: var(--mj-surface);
+  border-color: var(--mj-border-strong);
+}
+
+.mijia-btn.secondary:hover:not(:disabled) {
+  background: var(--mj-hover);
+  border-color: var(--mj-border-strong);
+}
+
+.mijia-btn.danger {
+  color: #fff;
+  background: var(--mj-danger);
+  box-shadow: 0 7px 18px rgba(209, 59, 50, 0.2);
+}
+
+.mijia-btn.danger:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.mijia-btn.small {
+  min-height: 34px;
+  padding: 0 13px;
+  border-radius: 10px;
+  font-size: 12.5px;
+}
+
+.mijia-btn.wide {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 13px;
+  font-size: 14px;
+}
+
+.mijia-text-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 2px;
+  color: var(--mj-text-2);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 560;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.mijia-text-btn:hover:not(:disabled) {
+  color: var(--mj-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.mijia-text-btn:disabled {
+  opacity: 0.48;
+}
+
+.mijia-spinner {
+  display: inline-block;
+  flex: none;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: middle;
+  opacity: 0.9;
+  animation: mijia-spin 0.72s linear infinite;
+}
+
+.mijia-spin {
+  animation: mijia-spin 0.95s linear infinite;
+}
+
+/* ── Login / landing screen ──────────────────────────────────────── */
+
+.mijia-login-main {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  padding: 38px 30px;
+  overflow: auto;
+}
+
+.mijia-login-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(340px, 432px);
+  align-items: center;
+  gap: clamp(32px, 5.8vw, 84px);
+  width: 100%;
+  max-width: 1140px;
+  margin: auto;
+}
+
+.mijia-login-hero {
+  min-width: 0;
+  padding: 6px 0;
+}
+
+.mijia-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 19px;
+  color: var(--mj-text-2);
+  font-size: 11.5px;
+  font-weight: 660;
+  line-height: 1;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.mijia-eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--mj-accent);
+}
+
+.mijia-login-hero h1 {
+  max-width: 580px;
+  margin: 0 0 18px;
+  color: var(--mj-text);
+  font-size: clamp(34px, 4.2vw, 52px);
+  font-weight: 780;
+  line-height: 1.17;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.mijia-login-hero h1 em {
+  color: var(--mj-accent);
+  font-style: normal;
+}
+
+.mijia-login-hero > p {
+  max-width: 510px;
+  margin: 0 0 34px;
+  color: var(--mj-text-2);
+  font-size: 15.5px;
+  line-height: 1.8;
+}
+
+.mijia-features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mijia-feature {
+  padding: 15px 13px 14px;
+  border: 1px solid var(--mj-border);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--mj-surface) 76%, transparent);
+}
+
+@supports not (background: color-mix(in srgb, white, transparent)) {
+  .mijia-feature {
+    background: var(--mj-surface);
+  }
+}
+
+.mijia-feature-icon {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  margin-bottom: 11px;
+  place-items: center;
+  color: var(--mj-accent);
+  background: var(--mj-accent-wash);
+  border-radius: 9px;
+}
+
+.mijia-feature h3 {
+  margin: 0 0 4px;
+  color: var(--mj-text);
+  font-size: 13px;
+  font-weight: 680;
+  line-height: 1.4;
+}
+
+.mijia-feature p {
+  margin: 0;
+  color: var(--mj-text-2);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.mijia-login-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 500px;
+  margin: 25px 0 0;
+  color: var(--mj-text-3);
+  font-size: 11.5px;
+  line-height: 1.65;
+}
+
+.mijia-login-note .mijia-icon {
+  margin-top: 2px;
+}
+
+.mijia-login-side {
+  min-width: 0;
+}
+
+.mijia-login-card {
+  position: relative;
+  width: 100%;
+  padding: 31px 31px 25px;
+  overflow: hidden;
+  background: var(--mj-surface);
+  border: 1px solid var(--mj-border);
+  border-radius: 26px;
+  box-shadow: 0 24px 64px rgba(20, 28, 44, 0.105), 0 2px 7px rgba(20, 28, 44, 0.035);
+}
+
+.mijia-login-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #ff9b45, var(--mj-accent) 48%, #ffc18b);
+}
+
+.mijia-login-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 19px;
+}
+
+.mijia-login-icon {
+  display: grid;
+  width: 45px;
+  height: 45px;
+  flex: none;
+  place-items: center;
+  color: var(--mj-accent);
+  background: var(--mj-accent-wash);
+  border-radius: 14px;
+}
+
+.mijia-login-head-copy {
+  min-width: 0;
+}
+
+.mijia-login-step {
+  margin: 0 0 2px;
+  color: var(--mj-text-3);
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.mijia-login-card h2 {
+  margin: 0;
+  color: var(--mj-text);
+  font-size: 22px;
+  font-weight: 730;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.mijia-login-desc {
+  margin: 0 0 20px;
+  color: var(--mj-text-2);
+  font-size: 13.5px;
+  line-height: 1.72;
+}
+
+.mijia-login-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  color: var(--mj-danger);
+  background: rgba(209, 59, 50, 0.075);
+  border: 1px solid rgba(209, 59, 50, 0.19);
+  border-radius: 11px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.mijia-login-error .mijia-icon {
+  margin-top: 2px;
+}
+
+.mijia-qr-shell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 0 18px;
+}
+
+.mijia-qr-frame {
+  position: relative;
+  display: grid;
+  width: 216px;
+  height: 216px;
+  padding: 11px;
+  place-items: center;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(255, 105, 0, 0.2);
+  border-radius: 21px;
+  box-shadow: 0 10px 28px rgba(255, 105, 0, 0.1);
+}
+
+.mijia-qr-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+  image-rendering: auto;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.mijia-qr-frame img.is-ready {
+  opacity: 1;
+}
+
+.mijia-qr-frame img.is-failed {
+  display: none;
+}
+
+.mijia-qr-placeholder {
+  position: absolute;
+  inset: 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #717982;
+  background: #f5f6f8;
+  border-radius: 10px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.mijia-qr-placeholder::before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  border: 2px solid #ff6900;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: mijia-spin 0.8s linear infinite;
+}
+
+.mijia-qr-failed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #5e6670;
+  font-size: 12px;
+}
+
+.mijia-qr-failed .mijia-btn {
+  margin-top: 2px;
+}
+
+.mijia-qr-caption {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 22px;
+  margin: 12px 0 0;
+  color: var(--mj-text-2);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.mijia-qr-caption .mijia-live-dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--mj-success);
+  box-shadow: 0 0 0 0 rgba(22, 138, 91, 0.3);
+  animation: mijia-pulse 1.8s ease-out infinite;
+}
+
+.mijia-wait-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 18px;
+  padding: 29px 16px 24px;
+  text-align: center;
+  background: var(--mj-accent-wash);
+  border: 1px dashed rgba(255, 105, 0, 0.33);
+  border-radius: 18px;
+}
+
+.mijia-wait-state .mijia-spinner {
+  margin-bottom: 12px;
+  color: var(--mj-accent);
+}
+
+.mijia-wait-state strong {
+  margin-bottom: 5px;
+  color: var(--mj-text);
+  font-size: 14px;
+  font-weight: 680;
+}
+
+.mijia-wait-state span {
+  color: var(--mj-text-2);
+  font-size: 12.5px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.mijia-login-actions {
+  display: flex;
+  gap: 9px;
+}
+
+.mijia-login-actions .mijia-btn.primary,
+.mijia-login-actions .mijia-btn.secondary {
+  flex: 1;
+}
+
+.mijia-login-security {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 19px 0 0;
+  padding-top: 16px;
+  color: var(--mj-text-3);
+  border-top: 1px solid var(--mj-border);
+  font-size: 11.5px;
+  line-height: 1.65;
+}
+
+.mijia-login-security .mijia-icon {
+  margin-top: 2px;
+  color: var(--mj-success);
+}
+
+/* ── Main workspace: tabs, stats, filters ─────────────────────────── */
+
+.mijia-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--mj-border-strong) transparent;
+}
+
+.mijia-workspace {
+  width: 100%;
+  max-width: 1330px;
+  margin: 0 auto;
+  padding: 24px 28px 42px;
+}
+
+.mijia-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  margin-bottom: 20px;
+}
+
+.mijia-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  background: var(--mj-surface-soft);
+  border: 1px solid transparent;
+  border-radius: 14px;
+}
+
+.mijia-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 14px;
+  color: var(--mj-text-2);
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 620;
+  line-height: 1;
+  transition: color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.mijia-tab:hover:not([aria-selected="true"]) {
+  color: var(--mj-text);
+  background: var(--mj-surface-soft);
+}
+
+.mijia-tab[aria-selected="true"] {
+  color: var(--mj-text);
+  background: var(--mj-surface);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1), 0 0 0 1px var(--mj-border);
+}
+
+.mijia-tab[aria-selected="true"] .mijia-icon {
+  color: var(--mj-accent);
+}
+
+.mijia-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 21px;
+  height: 19px;
+  padding: 0 6px;
+  color: var(--mj-text-2);
+  background: rgba(127, 127, 127, 0.11);
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 680;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.mijia-tab[aria-selected="true"] .mijia-tab-count {
+  color: var(--mj-accent-ink);
+  background: var(--mj-accent);
+}
+
+.mijia-stat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.mijia-stat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 29px;
+  padding: 0 10px;
+  color: var(--mj-text-2);
+  background: var(--mj-surface);
+  border: 1px solid var(--mj-border);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 520;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.mijia-stat-dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--mj-text-3);
+}
+
+.mijia-stat-dot.is-online {
+  background: var(--mj-success);
+}
+
+.mijia-stat-dot.is-offline {
+  background: var(--mj-text-3);
+}
+
+.mijia-stat-dot.is-unknown {
+  background: var(--mj-warn);
+}
+
+.mijia-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.mijia-search {
+  position: relative;
+  display: flex;
+  flex: 1 1 240px;
+  align-items: center;
+  max-width: 480px;
+  min-width: 180px;
+}
+
+.mijia-search > .mijia-icon {
+  position: absolute;
+  left: 13px;
+  color: var(--mj-text-3);
+  pointer-events: none;
+}
+
+.mijia-search input {
+  width: 100%;
+  height: 42px;
+  padding: 0 38px 0 39px;
+  color: var(--mj-text);
+  background: var(--mj-surface);
+  border: 1px solid var(--mj-border);
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.4;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.mijia-search input::placeholder {
+  color: var(--mj-text-3);
+}
+
+.mijia-search input:focus {
+  border-color: var(--mj-accent);
+  box-shadow: 0 0 0 3px rgba(255, 105, 0, 0.13);
+}
+
+.mijia-search-clear {
+  position: absolute;
+  right: 7px;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  place-items: center;
+  color: var(--mj-text-3);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+}
+
+.mijia-search-clear:hover {
+  color: var(--mj-text);
+  background: var(--mj-hover);
+}
+
+.mijia-select-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.mijia-select-wrap select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 42px;
+  padding: 0 36px 0 12px;
+  overflow: hidden;
+  color: var(--mj-text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  background: var(--mj-surface);
+  border: 1px solid var(--mj-border);
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.4;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.mijia-select-wrap.has-leading select {
+  padding-left: 38px;
+}
+
+.mijia-select-wrap > .mijia-leading {
+  position: absolute;
+  left: 13px;
+  color: var(--mj-text-2);
+  pointer-events: none;
+}
+
+.mijia-select-wrap > .mijia-select-arrow {
+  position: absolute;
+  right: 12px;
+  color: var(--mj-text-2);
+  pointer-events: none;
+}
+
+.mijia-select-wrap select:focus {
+  border-color: var(--mj-accent);
+  box-shadow: 0 0 0 3px rgba(255, 105, 0, 0.13);
+}
+
+.mijia-select-wrap select:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.mijia-select-wrap option {
+  color: var(--mj-text);
+  background: var(--mj-surface);
+}
+
+.mijia-home-select {
+  flex: 0 1 190px;
+  min-width: 155px;
+}
+
+.mijia-filter-online {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 42px;
+  padding: 0 14px;
+  color: var(--mj-text-2);
+  background: var(--mj-surface);
+  border: 1px solid var(--mj-border);
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 540;
+  line-height: 1;
+  white-space: nowrap;
+  transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+
+.mijia-filter-online:hover {
+  color: var(--mj-text);
+  border-color: var(--mj-border-strong);
+}
+
+.mijia-filter-online[aria-pressed="true"] {
+  color: var(--mj-success);
+  background: rgba(22, 138, 91, 0.085);
+  border-color: rgba(22, 138, 91, 0.32);
+}
+
+.mijia-online-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mj-text-3);
+}
+
+.mijia-filter-online[aria-pressed="true"] .mijia-online-dot {
+  background: var(--mj-success);
+  box-shadow: 0 0 0 3px rgba(22, 138, 91, 0.13);
+}
+
+.mijia-room-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 21px;
+}
+
+.mijia-room-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 31px;
+  padding: 0 12px;
+  color: var(--mj-text-2);
+  background: transparent;
+  border: 1px solid var(--mj-border);
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 540;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.mijia-room-chip:hover {
+  color: var(--mj-text);
+  background: var(--mj-surface-soft);
+}
+
+.mijia-room-chip[aria-pressed="true"] {
+  color: var(--mj-text);
+  font-weight: 650;
+  background: var(--mj-accent-wash);
+  border-color: var(--mj-accent-line);
+}
+
+/* ── Banners ─────────────────────────────────────────────────────── */
+
+.mijia-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-bottom: 17px;
+  padding: 11px 13px;
+  color: var(--mj-text-2);
+  background: var(--mj-surface);
+  border: 1px solid var(--mj-border);
+  border-radius: 13px;
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.mijia-banner > .mijia-icon {
+  margin-top: 2px;
+}
+
+.mijia-banner.error {
+  color: var(--mj-danger);
+  background: rgba(209, 59, 50, 0.075);
+  border-color: rgba(209, 59, 50, 0.21);
+}
+
+.mijia-banner.warn {
+  color: var(--mj-warn);
+  background: rgba(168, 98, 7, 0.075);
+  border-color: rgba(168, 98, 7, 0.23);
+}
+
+.mijia-banner.success {
+  color: var(--mj-success);
+  background: rgba(22, 138, 91, 0.075);
+  border-color: rgba(22, 138, 91, 0.22);
+}
+
+.mijia-banner-body {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.mijia-banner-body ul {
+  margin: 2px 0 0;
+  padding-left: 17px;
+}
+
+.mijia-banner-action {
+  flex: none;
+  align-self: center;
+  padding: 4px 8px;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.mijia-banner-action:hover {
+  background: rgba(127, 127, 127, 0.1);
+}
+
+/* ── Devices grid ────────────────────────────────────────────────── */
+
+.mijia-device-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(222px, 1fr));
+  gap: 15px;
+}
+
+.mijia-device-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 182px;
+  padding: 17px 17px 14px;
+  overflow: hidden;
+  color: var(--mj-text);
+  text-align: left;
+  cursor: pointer;
+  background: var(--mj-surface);
+  border: 1px solid var(--mj-border);
+  border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.025);
+  transition: transform 0.2s var(--mj-ease), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mijia-device-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 148px;
+  height: 148px;
+  pointer-events: none;
+  background: radial-gradient(circle at 100% 0, rgba(255, 105, 0, 0.135), transparent 68%);
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+}
+
+.mijia-device-card:hover {
+  z-index: 1;
+  border-color: var(--mj-accent-line);
+  box-shadow: 0 15px 34px rgba(18, 28, 44, 0.105);
+  transform: translateY(-3px);
+}
+
+.mijia-device-card:hover::before {
+  opacity: 1;
+}
+
+.mijia-device-card-top {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.mijia-device-glyph {
+  display: grid;
+  width: 45px;
+  height: 45px;
+  flex: none;
+  place-items: center;
+  color: var(--kind-color, var(--mj-accent));
+  background: var(--kind-bg, var(--mj-accent-wash));
+  border-radius: 14px;
+}
+
+.mijia-device-glyph[data-kind="light"],
+.mijia-drawer-glyph[data-kind="light"] {
+  --kind-color: #c98906;
+  --kind-bg: rgba(245, 158, 11, 0.14);
+}
+
+.mijia-device-glyph[data-kind="climate"],
+.mijia-drawer-glyph[data-kind="climate"] {
+  --kind-color: #1686a6;
+  --kind-bg: rgba(22, 134, 166, 0.12);
+}
+
+.mijia-device-glyph[data-kind="wind"],
+.mijia-drawer-glyph[data-kind="wind"] {
+  --kind-color: #5a8b8a;
+  --kind-bg: rgba(90, 139, 138, 0.13);
+}
+
+.mijia-device-glyph[data-kind="droplet"],
+.mijia-drawer-glyph[data-kind="droplet"] {
+  --kind-color: #348fe0;
+  --kind-bg: rgba(52, 143, 224, 0.12);
+}
+
+.mijia-device-glyph[data-kind="curtain"],
+.mijia-drawer-glyph[data-kind="curtain"] {
+  --kind-color: #9b67c4;
+  --kind-bg: rgba(155, 103, 196, 0.12);
+}
+
+.mijia-device-glyph[data-kind="camera"],
+.mijia-drawer-glyph[data-kind="camera"] {
+  --kind-color: #5973c7;
+  --kind-bg: rgba(89, 115, 199, 0.12);
+}
+
+.mijia-device-glyph[data-kind="sensor"],
+.mijia-drawer-glyph[data-kind="sensor"] {
+  --kind-color: #168a5b;
+  --kind-bg: rgba(22, 138, 91, 0.12);
+}
+
+.mijia-device-glyph[data-kind="plug"],
+.mijia-drawer-glyph[data-kind="plug"] {
+  --kind-color: #e15b2b;
+  --kind-bg: rgba(225, 91, 43, 0.12);
+}
+
+.mijia-status-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 23px;
+  padding: 0 8px;
+  color: var(--mj-text-2);
+  background: var(--mj-surface-soft);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 580;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.mijia-status-badge::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--mj-text-3);
+}
+
+.mijia-status-badge.is-online {
+  color: var(--mj-success);
+  background: rgba(22, 138, 91, 0.09);
+  border-color: rgba(22, 138, 91, 0.17);
+}
+
+.mijia-status-badge.is-online::before {
+  background: var(--mj-success);
+}
+
+.mijia-status-badge.is-unknown {
+  color: var(--mj-warn);
+  background: rgba(168, 98, 7, 0.08);
+}
+
+.mijia-status-badge.is-unknown::before {
+  background: var(--mj-warn);
+}
+
+.mijia-device-name {
+  position: relative;
+  display: -webkit-box;
+  margin: 0 0 4px;
+  overflow: hidden;
+  color: var(--mj-text);
+  font-size: 15.5px;
+  font-weight: 680;
+  line-height: 1.42;
+  letter-spacing: -0.008em;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.mijia-device-location {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  color: var(--mj-text-2);
+  font-size: 12px;
+  line-height: 1.55;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mijia-device-model {
+  position: relative;
+  margin: 3px 0 0;
+  overflow: hidden;
+  color: var(--mj-text-3);
+  font-family: var(--mj-mono);
+  font-size: 10.5px;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mijia-device-footer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 13px;
+  color: var(--mj-text-2);
+  font-size: 11.5px;
+  font-weight: 570;
+  line-height: 1;
+}
+
+.mijia-device-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--mj-text-2);
+  transition: color 0.16s ease;
+}
+
+.mijia-device-open .mijia-icon {
+  transition: transform 0.18s var(--mj-ease);
+}
+
+.mijia-device-card:hover .mijia-device-open {
+  color: var(--mj-text);
+}
+
+.mijia-device-card:hover .mijia-device-open .mijia-icon {
+  transform: translateX(3px);
+}
+
+.mijia-device-id {
+  max-width: 42%;
+  overflow: hidden;
+  color: var(--mj-text-3);
+  font-family: var(--mj-mono);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Empty states ───────────────────────────────────────────────── */
+
+.mijia-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 270px;
+  padding: 42px 24px;
+  text-align: center;
+  background: color-mix(in srgb, var(--mj-surface) 55%, transparent);
+  border: 1px dashed var(--mj-border-strong);
+  border-radius: 21px;
+}
+
+@supports not (background: color-mix(in srgb, white, transparent)) {
+  .mijia-empty {
+    background: var(--mj-surface);
+  }
+}
+
+.mijia-empty-icon {
+  display: grid;
+  width: 57px;
+  height: 57px;
+  margin-bottom: 15px;
+  place-items: center;
+  color: var(--mj-accent);
+  background: var(--mj-accent-wash);
+  border-radius: 18px;
+}
+
+.mijia-empty h3 {
+  margin: 0 0 6px;
+  color: var(--mj-text);
+  font-size: 16px;
+  font-weight: 680;
+  line-height: 1.45;
+}
+
+.mijia-empty p {
+  max-width: 400px;
+  margin: 0;
+  color: var(--mj-text-2);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.mijia-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 17px;
+}
+
+/* ── Scenes ─────────────────────────────────────────────────────── */
+
+.mijia-scene-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(308px, 1fr));
+  gap: 14px;
+}
+
+.mijia-scene-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  padding: 17px;
+  background: var(--mj-surface);
+  border: 1px solid var(--mj-border);
+  border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.025);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.mijia-scene-card:hover {
+  border-color: var(--mj-accent-line);
+  box-shadow: 0 10px 28px rgba(18, 28, 44, 0.075);
+}
+
+.mijia-scene-card.is-disabled {
+  background: color-mix(in srgb, var(--mj-surface) 66%, transparent);
+}
+
+@supports not (background: color-mix(in srgb, white, transparent)) {
+  .mijia-scene-card.is-disabled {
+    background: var(--mj-surface);
+  }
+}
+
+.mijia-scene-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  place-items: center;
+  color: var(--mj-accent);
+  background: linear-gradient(140deg, rgba(255, 135, 40, 0.17), rgba(255, 105, 0, 0.075));
+  border: 1px solid rgba(255, 105, 0, 0.12);
+  border-radius: 14px;
+}
+
+.mijia-scene-card.is-disabled .mijia-scene-icon {
+  color: var(--mj-text-3);
+  background: var(--mj-surface-soft);
+  border-color: transparent;
+}
+
+.mijia-scene-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.mijia-scene-name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 4px;
+  color: var(--mj-text);
+  font-size: 14.5px;
+  font-weight: 660;
+  line-height: 1.45;
+}
+
+.mijia-scene-name-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mijia-tag {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 19px;
+  padding: 0 6px;
+  color: var(--mj-text-2);
+  background: var(--mj-surface-soft);
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 560;
+  line-height: 1;
+}
+
+.mijia-scene-home {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  overflow: hidden;
+  color: var(--mj-text-3);
+  font-size: 11.5px;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mijia-scene-feedback {
+  margin-bottom: 16px;
+}
+
+/* ── Modal dialog ───────────────────────────────────────────────── */
+
+.mijia-modal-layer,
+.mijia-drawer-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+}
+
+.mijia-modal-layer {
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+}
+
+.mijia-modal-scrim,
+.mijia-drawer-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 15, 25, 0.46);
+  backdrop-filter: blur(2px);
+  animation: mijia-fade-in 0.19s ease both;
+}
+
+.mijia-modal {
+  position: relative;
+  z-index: 1;
+  width: min(430px, 100%);
+  max-height: calc(100% - 20px);
+  padding: 25px 25px 21px;
+  overflow-y: auto;
+  color: var(--mj-text);
+  background: var(--mj-surface);
+  border: 1px solid var(--mj-border);
+  border-radius: 21px;
+  box-shadow: var(--mj-shadow);
+  animation: mijia-pop-in 0.22s var(--mj-ease) both;
+}
+
+.mijia-modal-icon {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  margin-bottom: 14px;
+  place-items: center;
+  color: var(--mj-accent);
+  background: var(--mj-accent-wash);
+  border-radius: 13px;
+}
+
+.mijia-modal-icon.is-danger {
+  color: var(--mj-danger);
+  background: rgba(209, 59, 50, 0.09);
+}
+
+.mijia-modal h2 {
+  margin: 0 0 8px;
+  color: var(--mj-text);
+  font-size: 18px;
+  font-weight: 720;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.mijia-modal p {
+  margin: 0;
+  color: var(--mj-text-2);
+  font-size: 13px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.mijia-modal-detail {
+  margin-top: 12px;
+  padding: 9px 11px;
+  color: var(--mj-text-2);
+  background: var(--mj-bg);
+  border: 1px solid var(--mj-border);
+  border-radius: 10px;
+  font-family: var(--mj-mono);
+  font-size: 11.5px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.mijia-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+/* ── Device drawer ──────────────────────────────────────────────── */
+
+.mijia-drawer-layer {
+  z-index: 40;
+  justify-content: flex-end;
+}
+
+.mijia-drawer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(488px, 100%);
+  height: 100%;
+  min-height: 0;
+  color: var(--mj-text);
+  background: var(--mj-surface);
+  border-left: 1px solid var(--mj-border);
+  box-shadow: -20px 0 58px rgba(10, 17, 29, 0.19);
+  animation: mijia-drawer-in 0.26s var(--mj-ease) both;
+}
+
+.mijia-drawer:focus {
+  outline: none;
+}
+
+.mijia-drawer-head {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 21px 19px 17px 23px;
+  background: linear-gradient(180deg, rgba(255, 105, 0, 0.065), transparent 92%);
+  border-bottom: 1px solid var(--mj-border);
+}
+
+.mijia-drawer-glyph {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  margin-top: 2px;
+  place-items: center;
+  color: var(--kind-color, var(--mj-accent));
+  background: var(--kind-bg, var(--mj-accent-wash));
+  border-radius: 15px;
+}
+
+.mijia-drawer-title-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.mijia-drawer-eyebrow {
+  margin: 0 0 2px;
+  color: var(--mj-text-3);
+  font-size: 10.5px;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+}
+
+.mijia-drawer-title {
+  margin: 0 0 5px;
+  color: var(--mj-text);
+  font-size: 19px;
+  font-weight: 730;
+  line-height: 1.38;
+  letter-spacing: -0.012em;
+  overflow-wrap: anywhere;
+}
+
+.mijia-drawer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 0;
+  color: var(--mj-text-2);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.mijia-meta-sep {
+  color: var(--mj-text-3);
+}
+
+.mijia-drawer-close {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  padding: 0;
+  place-items: center;
+  color: var(--mj-text-2);
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.mijia-drawer-close:hover:not(:disabled) {
+  color: var(--mj-text);
+  background: var(--mj-hover);
+}
+
+.mijia-drawer-close:disabled {
+  opacity: 0.45;
+}
+
+.mijia-drawer-body {
+  flex: 1;
+  min-height: 0;
+  padding: 16px 21px 28px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--mj-border-strong) transparent;
+}
+
+.mijia-drawer-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 18px;
+  padding: 10px 12px;
+  background: var(--mj-bg);
+  border: 1px solid var(--mj-border);
+  border-radius: 12px;
+}
+
+.mijia-summary-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 9px;
+  min-width: 0;
+  color: var(--mj-text-2);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.mijia-summary-model {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--mj-text-2);
+  font-family: var(--mj-mono);
+  font-size: 10.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mijia-refresh-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  min-height: 28px;
+  padding: 0 7px;
+  color: var(--mj-text-2);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 560;
+  line-height: 1.3;
+}
+
+.mijia-refresh-state:hover:not(:disabled) {
+  color: var(--mj-text);
+  background: var(--mj-hover);
+}
+
+.mijia-refresh-state:disabled {
+  opacity: 0.54;
+}
+
+.mijia-section {
+  margin-top: 22px;
+}
+
+.mijia-section:first-of-type {
+  margin-top: 0;
+}
+
+.mijia-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.mijia-section-head h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  color: var(--mj-text);
+  font-size: 14.5px;
+  font-weight: 710;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+}
+
+.mijia-section-count {
+  color: var(--mj-text-3);
+  font-size: 11.5px;
+  font-weight: 520;
+  font-variant-numeric: tabular-nums;
+}
+
+.mijia-section-head-note {
+  margin: 0;
+  color: var(--mj-text-3);
+  font-size: 11px;
+  line-height: 1.45;
+  text-align: right;
+}
+
+.mijia-property-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.mijia-property {
+  padding: 13px 14px;
+  background: var(--mj-bg);
+  border: 1px solid var(--mj-border);
+  border-radius: 14px;
+  transition: border-color 0.16s ease;
+}
+
+.mijia-property.is-writable {
+  border-color: rgba(255, 105, 0, 0.2);
+}
+
+.mijia-property-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.mijia-property-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.mijia-property-name {
+  margin: 0 0 3px;
+  color: var(--mj-text);
+  font-size: 13.5px;
+  font-weight: 650;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.mijia-property-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 6px;
+  color: var(--mj-text-3);
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.mijia-code {
+  color: var(--mj-text-2);
+  font-family: var(--mj-mono);
+  font-size: 10.5px;
+  line-height: 1.6;
+  letter-spacing: -0.015em;
+}
+
+.mijia-property-meta .mijia-code {
+  color: var(--mj-text-2);
+}
+
+.mijia-property-current {
+  flex: none;
+  max-width: 48%;
+  margin-top: 1px;
+  color: var(--mj-text-3);
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.mijia-property-current strong {
+  color: var(--mj-text-2);
+  font-weight: 630;
+}
+
+.mijia-property-value {
+  margin: 8px 0 0;
+  color: var(--mj-text);
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.mijia-property-value.is-muted {
+  color: var(--mj-text-3);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.mijia-read-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  margin: 7px 0 0;
+  color: var(--mj-danger);
+  font-size: 11.5px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.mijia-read-error .mijia-icon {
+  margin-top: 2px;
+}
+
+.mijia-editor {
+  margin-top: 11px;
+}
+
+.mijia-editor-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mijia-editor-row.is-wrap {
+  flex-wrap: wrap;
+}
+
+.mijia-switch-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.mijia-switch {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  width: 42px;
+  height: 25px;
+  padding: 0;
+  cursor: pointer;
+  background: rgba(117, 127, 138, 0.34);
+  border: 0;
+  border-radius: 999px;
+  transition: background 0.19s ease, opacity 0.16s ease;
+}
+
+.mijia-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 19px;
+  height: 19px;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+  transition: transform 0.19s var(--mj-ease);
+}
+
+.mijia-switch[aria-checked="true"] {
+  background: var(--mj-accent);
+}
+
+.mijia-switch[aria-checked="true"]::after {
+  transform: translateX(17px);
+}
+
+.mijia-switch:disabled {
+  opacity: 0.48;
+}
+
+.mijia-switch-label {
+  color: var(--mj-text);
+  font-size: 12.5px;
+  font-weight: 580;
+  line-height: 1.4;
+}
+
+.mijia-switch-label.is-off {
+  color: var(--mj-text-2);
+}
+
+.mijia-editor-hint {
+  margin: 7px 0 0;
+  color: var(--mj-text-3);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.mijia-field {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+}
+
+.mijia-field input[type="text"],
+.mijia-field input[type="number"] {
+  width: 100%;
+  height: 37px;
+  padding: 0 10px;
+  color: var(--mj-text);
+  font-size: 12.5px;
+  line-height: 1.4;
+  background: var(--mj-surface);
+  border: 1px solid var(--mj-border-strong);
+  border-radius: 10px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.mijia-field input::placeholder {
+  color: var(--mj-text-3);
+}
+
+.mijia-field input:hover:not(:disabled) {
+  border-color: var(--mj-text-3);
+}
+
+.mijia-field input:focus {
+  border-color: var(--mj-accent);
+  box-shadow: 0 0 0 3px rgba(255, 105, 0, 0.13);
+}
+
+.mijia-field input:disabled {
+  opacity: 0.56;
+  cursor: not-allowed;
+}
+
+.mijia-field.is-invalid input {
+  border-color: var(--mj-danger);
+}
+
+.mijia-field.is-invalid input:focus {
+  box-shadow: 0 0 0 3px rgba(209, 59, 50, 0.12);
+}
+
+.mijia-range {
+  display: block;
+  width: 100%;
+  height: 24px;
+  margin: 0 0 8px;
+  padding: 0;
+  cursor: pointer;
+  accent-color: var(--mj-accent);
+}
+
+.mijia-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.mijia-number-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mijia-number-row .mijia-field {
+  flex: 0 1 135px;
+}
+
+.mijia-range-limits {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--mj-text-3);
+  font-size: 10px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.mijia-select-editor .mijia-select-wrap select {
+  height: 37px;
+  background: var(--mj-surface);
+  border-color: var(--mj-border-strong);
+  border-radius: 10px;
+  font-size: 12.5px;
+}
+
+.mijia-select-editor .mijia-select-wrap select:hover:not(:disabled) {
+  border-color: var(--mj-text-3);
+}
+
+.mijia-editor-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.mijia-editor-actions .mijia-btn.small {
+  min-height: 35px;
+  padding: 0 14px;
+}
+
+.mijia-field-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  margin: 7px 0 0;
+  color: var(--mj-danger);
+  font-size: 11.5px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.mijia-field-error .mijia-icon {
+  margin-top: 2px;
+}
+
+.mijia-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 8px 10px;
+  color: var(--mj-text-2);
+  background: var(--mj-surface-soft);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 11.5px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.mijia-feedback .mijia-icon {
+  margin-top: 2px;
+}
+
+.mijia-feedback.success {
+  color: var(--mj-success);
+  background: rgba(22, 138, 91, 0.075);
+  border-color: rgba(22, 138, 91, 0.18);
+}
+
+.mijia-feedback.warn {
+  color: var(--mj-warn);
+  background: rgba(168, 98, 7, 0.075);
+  border-color: rgba(168, 98, 7, 0.2);
+}
+
+.mijia-feedback.error {
+  color: var(--mj-danger);
+  background: rgba(209, 59, 50, 0.075);
+  border-color: rgba(209, 59, 50, 0.18);
+}
+
+.mijia-action-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.mijia-action {
+  padding: 12px 13px;
+  background: var(--mj-bg);
+  border: 1px solid var(--mj-border);
+  border-radius: 14px;
+}
+
+.mijia-action-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mijia-action-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  place-items: center;
+  color: var(--mj-accent);
+  background: var(--mj-accent-wash);
+  border-radius: 10px;
+}
+
+.mijia-action-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.mijia-action-name {
+  margin: 0 0 2px;
+  color: var(--mj-text);
+  font-size: 13px;
+  font-weight: 630;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.mijia-action-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mijia-action-controls {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 3px;
+}
+
+.mijia-action-args {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--mj-border);
+}
+
+.mijia-action-args .mijia-field input {
+  font-family: var(--mj-mono);
+  font-size: 11.5px;
+}
+
+.mijia-action-args-hint {
+  margin: 6px 0 0;
+  color: var(--mj-text-3);
+  font-size: 10.5px;
+  line-height: 1.6;
+}
+
+.mijia-action-result {
+  margin-bottom: 10px;
+}
+
+.mijia-drawer-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 22px 2px 0;
+  color: var(--mj-text-3);
+  font-size: 10.5px;
+  line-height: 1.7;
+}
+
+.mijia-drawer-note .mijia-icon {
+  margin-top: 2px;
+}
+
+.mijia-drawer-loading {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 5px;
+}
+
+.mijia-drawer-loading .mijia-skeleton {
+  height: 73px;
+  border-radius: 14px;
+}
+
+.mijia-drawer-loading .mijia-skeleton.is-intro {
+  width: 100%;
+  height: 46px;
+  margin-bottom: 5px;
+  border-radius: 12px;
+}
+
+.mijia-drawer-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 35px 16px;
+  text-align: center;
+  background: var(--mj-bg);
+  border: 1px dashed var(--mj-border-strong);
+  border-radius: 16px;
+}
+
+.mijia-drawer-error > .mijia-icon {
+  color: var(--mj-danger);
+  margin-bottom: 2px;
+}
+
+.mijia-drawer-error strong {
+  color: var(--mj-text);
+  font-size: 13.5px;
+  font-weight: 660;
+}
+
+.mijia-drawer-error p {
+  margin: 0 0 7px;
+  max-width: 340px;
+  color: var(--mj-text-2);
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+/* ── Animations ─────────────────────────────────────────────────── */
+
+@keyframes mijia-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes mijia-shimmer {
+  from { background-position: 110% 0; }
+  to { background-position: -110% 0; }
+}
+
+@keyframes mijia-progress-slide {
+  0% { transform: translateX(-105%); }
+  100% { transform: translateX(270%); }
+}
+
+@keyframes mijia-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes mijia-pop-in {
+  from { opacity: 0; transform: translateY(9px) scale(0.975); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes mijia-drawer-in {
+  from { transform: translateX(34px); opacity: 0.55; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes mijia-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(22, 138, 91, 0.32); }
+  65%, 100% { box-shadow: 0 0 0 5px rgba(22, 138, 91, 0); }
+}
+
+/* ── Responsive layout ─────────────────────────────────────────── */
+
+@media (max-width: 1080px) {
+  .mijia-login-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(330px, 400px);
+    gap: 34px;
+  }
+
+  .mijia-login-hero h1 {
+    font-size: 40px;
+  }
+
+  .mijia-features {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    max-width: 400px;
+  }
+
+  .mijia-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 11px;
+  }
+
+  .mijia-feature-icon {
+    width: 29px;
+    height: 29px;
+    margin-bottom: 0;
+    flex: none;
+  }
+
+  .mijia-feature h3 {
+    margin-bottom: 2px;
+  }
+}
+
+@media (max-width: 820px) {
+  .mijia-header {
+    min-height: 64px;
+    padding: 0 18px;
+  }
+
+  .mijia-login-main {
+    padding: 28px 20px 34px;
+  }
+
+  .mijia-login-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 27px;
+    max-width: 520px;
+  }
+
+  .mijia-login-hero {
+    padding-top: 0;
+  }
+
+  .mijia-login-hero h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+  }
+
+  .mijia-login-hero > p {
+    margin-bottom: 19px;
+    font-size: 14px;
+  }
+
+  .mijia-features {
+    display: none;
+  }
+
+  .mijia-login-note {
+    margin-top: 15px;
+  }
+
+  .mijia-login-card {
+    padding: 26px 24px 22px;
+    border-radius: 22px;
+  }
+
+  .mijia-workspace {
+    padding: 19px 18px 34px;
+  }
+
+  .mijia-topbar {
+    gap: 11px;
+  }
+
+  .mijia-stat-chips {
+    justify-content: flex-start;
+  }
+
+  .mijia-home-select {
+    flex: 1 1 170px;
+  }
+
+  .mijia-filter-online {
+    flex: none;
+  }
+
+  .mijia-skeleton-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mijia-skeleton-card:nth-child(n + 2) {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .mijia-local-badge {
+    display: none;
+  }
+}
+
+@media (max-width: 540px) {
+  .mijia-brand-name {
+    font-size: 17px;
+  }
+
+  .mijia-brand-sub {
+    font-size: 10.5px;
+    letter-spacing: 0.055em;
+  }
+
+  .mijia-brand {
+    gap: 9px;
+  }
+
+  .mijia-conn-pill {
+    height: 29px;
+    padding: 0 9px;
+    font-size: 11.5px;
+  }
+
+  .mijia-header-actions {
+    gap: 2px;
+  }
+
+  .mijia-icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .mijia-login-main {
+    padding: 23px 16px 28px;
+  }
+
+  .mijia-eyebrow {
+    margin-bottom: 13px;
+    font-size: 10px;
+  }
+
+  .mijia-login-hero h1 {
+    font-size: 30px;
+  }
+
+  .mijia-login-hero > p {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .mijia-login-card {
+    padding: 23px 19px 19px;
+  }
+
+  .mijia-login-card h2 {
+    font-size: 20px;
+  }
+
+  .mijia-login-desc {
+    font-size: 13px;
+  }
+
+  .mijia-workspace {
+    padding: 16px 13px 28px;
+  }
+
+  .mijia-tab {
+    padding: 0 11px;
+    min-height: 34px;
+  }
+
+  .mijia-device-grid {
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+    gap: 10px;
+  }
+
+  .mijia-device-card {
+    min-height: 172px;
+    padding: 14px 13px 12px;
+    border-radius: 16px;
+  }
+
+  .mijia-device-glyph {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+
+  .mijia-device-card-top {
+    margin-bottom: 12px;
+  }
+
+  .mijia-device-name {
+    font-size: 14.5px;
+  }
+
+  .mijia-scene-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mijia-scene-card {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .mijia-scene-card .mijia-btn.small {
+    padding: 0 10px;
+  }
+
+  .mijia-drawer-head {
+    padding: 17px 13px 14px 16px;
+  }
+
+  .mijia-drawer-glyph {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+  }
+
+  .mijia-drawer-title {
+    font-size: 17.5px;
+  }
+
+  .mijia-drawer-body {
+    padding: 13px 14px 25px;
+  }
+
+  .mijia-property {
+    padding: 12px;
+  }
+
+  .mijia-editor-row.is-wrap .mijia-editor-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .mijia-number-row {
+    flex-wrap: wrap;
+  }
+
+  .mijia-number-row .mijia-field {
+    flex: 1 1 120px;
+  }
+
+  .mijia-number-row .mijia-editor-actions {
+    flex: 0 0 auto;
+  }
+
+  .mijia-action-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .mijia-action-info {
+    flex-basis: calc(100% - 48px);
+  }
+
+  .mijia-action-controls {
+    margin-left: 44px;
+  }
+
+  .mijia-modal-layer {
+    padding: 14px;
+  }
+
+  .mijia-modal {
+    padding: 21px 19px 18px;
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mijia-panel *,
+  .mijia-panel *::before,
+  .mijia-panel *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 1.8s !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .mijia-spinner,
+  .mijia-spin,
+  .mijia-loading-orb::after {
+    animation: mijia-spin 2.4s linear infinite !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Mijia device control",
+    "description": "Connect a Xiaomi Home account by scanning a local QR page, then let the agent discover homes and devices, check their status, and control supported properties or scenes. Ask in chat to get started. Uses the unofficial mijiaAPI library; not affiliated with Xiaomi."
+  }
+}

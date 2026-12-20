@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <defs>
+    <linearGradient id="mijiaBody" x1="9" y1="13" x2="28" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#35C2B3"/>
+      <stop offset="1" stop-color="#157D82"/>
+    </linearGradient>
+  </defs>
+  <rect x="12.6" y="5.8" width="3.4" height="11" rx="1.7" fill="#125B63"/>
+  <rect x="20" y="5.8" width="3.4" height="11" rx="1.7" fill="#125B63"/>
+  <rect x="7.2" y="13" width="21.6" height="16.2" rx="6.2" fill="url(#mijiaBody)"/>
+  <path d="M15.2 27.2h5.6v3.5a2.8 2.8 0 0 1-5.6 0z" fill="#164C54"/>
+  <path d="M19.6 15.5 14.7 22h4l-1.2 5 5.4-7.2h-4.1z" fill="#FFE09C"/>
+</svg>

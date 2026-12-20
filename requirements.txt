@@ -1,0 +1,7 @@
+# Python runtime for bridge/mijia_bridge.py. Versions tested with dsh-mijia 0.1.0.
+mijiaAPI==5.0.0
+pillow==13.0.0
+pycryptodome==4.8.0
+qrcode==8.3.1
+requests==2.34.2
+tzlocal==5.4.5
