@@ -20,7 +20,7 @@
 
 ## 环境与安装
 
-- 面向 **Windows 桌面版 DSH** 开发；需 DSH `^0.3.0-rc.4`（随包声明）、Node.js `>=24.9.0`。代码中保留了其他平台的路径分支，但尚未实测。
+- 面向 **Windows 桌面版 DSH** 开发；需 DSH `^0.4.0-alpha.2`（随包声明）、Node.js `>=24.9.0`。代码中保留了其他平台的路径分支，但尚未实测。
 - 运行时需要 Python 3.12 及 requirements 中的锁定依赖。运行时独立于插件包，默认位于 `%USERPROFILE%\.dsh\mijia\runtime`；设置了 `DSH_HOME` 时位于 `%DSH_HOME%\mijia\runtime`。
 - 如果 DSH 确认启用了本插件，但 `mijia_status` 或 `mijia_login` 提示找不到 Python 运行时，在本仓库目录执行：
 
